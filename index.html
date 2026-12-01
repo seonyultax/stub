@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>STUB</title>
+  <meta name="description" content="연극 · 뮤지컬 · 영화 · 전시 관람 기록과 친구 캘린더">
+  <meta name="theme-color" content="#214240">
+  <link rel="manifest" href="/stub/manifest.webmanifest">
+  <link rel="icon" href="/stub/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/stub/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="STUB">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500&family=Playfair+Display:ital,wght@0,700;0,800;1,500&family=Nanum+Myeongjo:wght@700;800&display=swap">
+  <script type="module" crossorigin src="/stub/assets/index-Hf3WR9pB.js"></script>
+  <link rel="stylesheet" crossorigin href="/stub/assets/index-DlwSfZd3.css">
+</head>
+<body>
+  <div class="wrap" id="gate" hidden></div>
+
+  <div class="wrap" id="app" hidden>
+    <header class="top ticket">
+      <div class="brand">
+        <div class="eyebrow"><span>관극log</span><i class="rule"></i></div>
+        <div class="wordmark"><h1>STUB</h1><svg class="tix" viewBox="0 0 64 40" aria-hidden="true"><path d="M9 13l30-11 4 9a4 4 0 0 0 5 5l4 9-30 11-4-9a4 4 0 0 0-5-5z"/><path d="M15 17l30-11" stroke-dasharray="2.5 3"/><path d="M14 22l30-11 4 9a4 4 0 0 0 5 5l3 7-30 11-3-7a4 4 0 0 0-5-5z" opacity=".55"/><path d="M55 3v6M52 6h6M60 13v3M58.5 14.5h3" class="spark"/></svg></div>
+        <p id="hello">공연의 순간을 수집하다.<span class="en">Every Contact Leaves a Trace.</span></p>
+      </div>
+      <div class="stubpart">
+        <div class="sm" id="stubMonth"></div>
+        <div class="sn"><b id="stubCount">0</b><span>편</span></div>
+        <div class="sl">이번 달 관람</div>
+        <div class="sd" id="stubNext" hidden></div>
+      </div>
+    </header>
+    <nav class="who" id="who" aria-label="누구의 캘린더"></nav>
+    <nav class="cats" id="cats" aria-label="분야"></nav>
+    <div id="notice" class="notice" hidden></div>
+    <main id="main"></main>
+  </div>
+
+  <nav class="tabbar" aria-label="메뉴"><div class="in">
+    <button id="v-cal" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01" stroke-width="2.4" stroke-linecap="round"/></svg><span>달력</span></button>
+    <button id="v-list" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/></svg><span>보관함</span></button>
+    <button id="addBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></svg><span>기록 추가</span></button>
+    <button id="v-stat" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="6.5" rx="1"/><rect x="10.5" y="6" width="3" height="11.5" rx="1"/><rect x="15.5" y="13" width="3" height="4.5" rx="1"/></svg><span>통계</span></button>
+    <button id="v-friends" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><circle cx="16.5" cy="8.2" r="2.6"/><path d="M15.6 13.6c2.5-.3 4.4 1.3 5 4.4"/></svg><span>친구</span><b class="badge" id="reqBadge" hidden></b></button>
+  </div></nav>
+
+  <dialog id="dDetail"><div class="dlg" id="detailBody"></div></dialog>
+  <dialog id="dForm"><form class="dlg" id="formBody" novalidate></form></dialog>
+  <dialog id="lb"><button class="x" id="lbX" aria-label="닫기">×</button><img id="lbImg" alt=""><a id="lbA" href="#" target="_blank" rel="noopener">원본 열기</a></dialog>
+  <dialog id="dGal" class="galdlg" aria-label="사진 보기">
+    <div class="gtop"><button class="gbtn" id="galInfo" type="button" aria-label="공연 정보 보기">ⓘ</button><span class="gmid"><b id="galTitle"></b><span id="galCount"></span></span><button class="gbtn" id="galX" type="button" aria-label="닫기">×</button></div>
+    <div class="gtrack" id="galTrack"></div>
+    <button class="gnav prev" id="galPrev" type="button" aria-label="이전 사진">‹</button><button class="gnav next" id="galNext" type="button" aria-label="다음 사진">›</button>
+    <div class="gdots" id="galDots" aria-hidden="true"></div>
+  </dialog>
+  <div class="toast" id="toast" hidden></div>
+</body>
+</html>
