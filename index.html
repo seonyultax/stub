@@ -13,10 +13,30 @@
   <meta name="apple-mobile-web-app-title" content="STUB">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500&family=Playfair+Display:ital,wght@0,700;0,800;1,500&family=Nanum+Myeongjo:wght@700;800&display=swap">
-  <script type="module" crossorigin src="/stub/assets/index-Hf3WR9pB.js"></script>
-  <link rel="stylesheet" crossorigin href="/stub/assets/index-DlwSfZd3.css">
+  <script type="module" crossorigin src="/stub/assets/index-COUnwsEL.js"></script>
+  <link rel="stylesheet" crossorigin href="/stub/assets/index-Bo2xtMQA.css">
 </head>
 <body>
+  <div id="boot" class="boot" role="status" aria-live="polite">
+    <div class="boot-logo">STUB</div>
+    <p id="bootMsg">불러오는 중이에요…</p>
+    <button id="bootRetry" class="btn" type="button" hidden onclick="location.reload()">다시 시도</button>
+  </div>
+  <script>
+    // 앱이 뜨기 전에 문제가 생기면 흰 화면 대신 이유를 보여 줌
+    (function () {
+      function show(msg) {
+        var b = document.getElementById("boot"); if (!b) return;
+        b.hidden = false;
+        document.getElementById("bootMsg").textContent = msg;
+        document.getElementById("bootRetry").hidden = false;
+      }
+      window.__stubBootFail = show;
+      window.addEventListener("error", function (e) { if (!window.__stubReady) show("앱을 여는 중 문제가 생겼어요: " + (e.message || "알 수 없는 오류")); });
+      window.addEventListener("unhandledrejection", function (e) { if (!window.__stubReady) show("앱을 여는 중 문제가 생겼어요: " + ((e.reason && e.reason.message) || e.reason || "알 수 없는 오류")); });
+      setTimeout(function () { if (!window.__stubReady) show("연결이 느려요. 인터넷 연결을 확인하고 다시 시도해 주세요."); }, 12000);
+    })();
+  </script>
   <div class="wrap" id="gate" hidden></div>
 
   <div class="wrap" id="app" hidden>
