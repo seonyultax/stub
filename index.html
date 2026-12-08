@@ -13,8 +13,8 @@
   <meta name="apple-mobile-web-app-title" content="STUB">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500&family=Playfair+Display:ital,wght@0,700;0,800;1,500&family=Nanum+Myeongjo:wght@700;800&display=swap">
-  <script type="module" crossorigin src="/stub/assets/index-BySQNxwA.js"></script>
-  <link rel="stylesheet" crossorigin href="/stub/assets/index-J3MoAFub.css">
+  <script type="module" crossorigin src="/stub/assets/index-Cqxt88ch.js"></script>
+  <link rel="stylesheet" crossorigin href="/stub/assets/index-mADUZsi-.css">
 </head>
 <body>
   <div id="boot" class="boot" role="status" aria-live="polite">
@@ -24,6 +24,8 @@
   </div>
   <script>
     // 앱이 뜨기 전에 문제가 생기면 흰 화면 대신 이유를 보여 줌
+    // 비밀번호 찾기 메일의 링크로 들어왔는지 (주소 뒤 표시는 로그인 처리 중에 지워지므로 먼저 기억)
+    window.__stubRecovery = /type=recovery/.test(location.hash);
     (function () {
       function show(msg) {
         var b = document.getElementById("boot"); if (!b) return;
