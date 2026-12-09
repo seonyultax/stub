@@ -1,5 +1,5 @@
 // 앱 화면 파일만 캐시해 두고, 기록 · 사진 · 로그인 요청은 항상 네트워크로 보냅니다.
-const CACHE = "stub-shell-v20";
+const CACHE = "stub-shell-v21";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./index.html", "./manifest.webmanifest", "./icon.svg"])).then(() => self.skipWaiting()));
 });
